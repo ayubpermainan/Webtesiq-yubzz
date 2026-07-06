@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Tes IQ Interaktif · by yubz</title>
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b1120 0%, #1a253b 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+    }
+
+    /* ----- kartu utama ----- */
+    .card {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3.5rem;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    /* ----- header ----- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.2rem;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+    }
+
+    .judul {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .judul h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f0e9ff, #b7cdff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0, 20, 80, 0.3);
+    }
+
+    .judul .emoji-besar {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .skor-badge {
+      background: rgba(10, 20, 40, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 215, 100, 0.2);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .skor-badge span {
+      color: #ffd966;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .skor-badge .angka {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff3c9;
+      min-width: 2.6rem;
+      text-align: center;
+    }
+
+    /* ----- progress ----- */
+    .progress-wrap {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 60px;
+      height: 10px;
+      margin-bottom: 2.2rem;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f7b731, #ffb347, #ff8a5c);
+      border-radius: 60px;
+      transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 0 12px #ffa94d;
+    }
+
+    /* ----- area soal ----- */
+    .soal-container {
+      background: rgba(12, 22, 40, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2.2rem;
+      padding: 2rem 1.8rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .pertanyaan {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #eef4ff;
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pertanyaan .nomor {
+      background: #2f4060;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #b7ceff;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .opsi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .opsi-btn {
+      background: rgba(30, 50, 80, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 255, 255, 0.06);
+      padding: 1rem 0.5rem;
+      border-radius: 2rem;
+      color: #dce5ff;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .opsi-btn:hover:not(:disabled) {
+      background: rgba(70, 120, 220, 0.35);
+      border-color: #6f9eff;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(60, 130, 255, 0.25);
+    }
+
+    .opsi-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .opsi-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+      transform: none !important;
+    }
+
+    .opsi-btn.benar {
+      background: #1f8b4c;
+      border-color: #6bffa0;
+      color: white;
+      box-shadow: 0 0 20px #1f8b4c88;
+    }
+
+    .opsi-btn.salah {
+      background: #a13d4a;
+      border-color: #ff7a8a;
+      color: white;
+      box-shadow: 0 0 20px #a13d4a88;
+    }
+
+    /* ----- feedback & kontrol ----- */
+    .feedback-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .pesan-feedback {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      color: #b7ceff;
+      border-left: 4px solid #f7b731;
+      flex: 1;
+      min-width: 150px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .pesan-feedback strong {
+      color: #ffe48f;
+    }
+
+    .tombol-next {
+      background: linear-gradient(145deg, #2d4b7a, #1c2f50);
+      border: none;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #eff6ff;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      letter-spacing: 0.3px;
+    }
+
+    .tombol-next:hover:not(:disabled) {
+      background: linear-gradient(145deg, #3b60a0, #253b66);
+      transform: scale(1.02);
+      box-shadow: 0 10px 28px rgba(30, 80, 200, 0.3);
+    }
+
+    .tombol-next:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ----- footer / yubz ----- */
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #65799e;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note span {
+      background: rgba(255, 215, 100, 0.1);
+      padding: 0.1rem 0.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #b7cdff;
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 550px) {
+      .card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2.5rem;
+      }
+      .judul h1 {
+        font-size: 1.5rem;
+      }
+      .opsi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+      .opsi-btn {
+        padding: 0.8rem 0.3rem;
+        font-size: 1rem;
+      }
+      .pertanyaan {
+        font-size: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .skor-badge {
+        padding: 0.4rem 1.2rem;
+      }
+      .skor-badge .angka {
+        font-size: 1.6rem;
+        min-width: 2rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .opsi-grid {
+        grid-template-columns: 1fr;
+      }
+      .feedback-area {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tombol-next {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <!-- header -->
+  <div class="header">
+    <div class="judul">
+      <span class="emoji-besar">🧠</span>
+      <h1>Tes IQ</h1>
+    </div>
+    <div class="skor-badge">
+      <span>🏆 Skor</span>
+      <span class="angka" id="skorAngka">0</span>
+    </div>
+  </div>
+
+  <!-- progress -->
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+  </div>
+
+  <!-- soal -->
+  <div class="soal-container">
+    <div class="pertanyaan" id="pertanyaanText">
+      <span class="nomor" id="nomorSoal">1 / 5</span>
+      <span id="teksPertanyaan">Apa ibu kota Indonesia?</span>
+    </div>
+    <div class="opsi-grid" id="opsiGrid">
+      <button class="opsi-btn" data-index="0">Jakarta</button>
+      <button class="opsi-btn" data-index="1">Surabaya</button>
+      <button class="opsi-btn" data-index="2">Bandung</button>
+      <button class="opsi-btn" data-index="3">Medan</button>
+    </div>
+  </div>
+
+  <!-- feedback + next -->
+  <div class="feedback-area">
+    <div class="pesan-feedback" id="feedbackPesan">💡 Pilih salah satu opsi</div>
+    <button class="tombol-next" id="tombolNext" disabled>➡️ Lanjut</button>
+  </div>
+
+  <!-- footer by yubz -->
+  <div class="footer-note">
+    <span>✧ by yubz ✧</span>
+    <span style="opacity:0.5;">|</span>
+    <span style="font-weight:300;">tes IQ · 5 pertanyaan</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- DATA SOAL ----------
+    const questions = [
+      {
+        question: "Apa ibu kota Indonesia?",
+        options: ["Jakarta", "Surabaya", "Bandung", "Medan"],
+        correct: 0
+      },
+      {
+        question: "Berapakah hasil dari 8 × 7 ?",
+        options: ["48", "56", "64", "72"],
+        correct: 1
+      },
+      {
+        question: "Planet terbesar dalam tata surya kita adalah?",
+        options: ["Saturnus", "Neptunus", "Yupiter", "Uranus"],
+        correct: 2
+      },
+      {
+        question: "Siapa penemu bola lampu pijar?",
+        options: ["Nikola Tesla", "Thomas Edison", "Alexander Bell", "James Watt"],
+        correct: 1
+      },
+      {
+        question: "Berapa jumlah kaki pada seekor laba-laba?",
+        options: ["6", "8", "10", "12"],
+        correct: 1
+      }
+    ];
+
+    // ---------- STATE ----------
+    let currentIndex = 0;
+    let score = 0;
+    let isAnswered = false;     // apakah soal saat ini sudah dijawab?
+    let totalSoal = questions.length;
+
+    // DOM elements
+    const pertanyaanText = document.getElementById('teksPertanyaan');
+    const nomorSoal = document.getElementById('nomorSoal');
+    const opsiGrid = document.getElementById('opsiGrid');
+    const feedbackPesan = document.getElementById('feedbackPesan');
+    const tombolNext = document.getElementById('tombolNext');
+    const skorAngka = document.getElementById('skorAngka');
+    const progressBar = document.getElementById('progressBar');
+
+    // ---------- FUNGSI RENDER SOAL ----------
+    function renderSoal(index) {
+      // reset state jawaban
+      isAnswered = false;
+      tombolNext.disabled = true;
+
+      const data = questions[index];
+      if (!data) return;
+
+      // update teks pertanyaan & nomor
+      pertanyaanText.textContent = data.question;
+      nomorSoal.textContent = `${index + 1} / ${totalSoal}`;
+
+      // generate opsi
+      opsiGrid.innerHTML = '';
+      data.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opsi-btn';
+        btn.textContent = opt;
+        btn.dataset.index = idx;
+        btn.addEventListener('click', opsiClickHandler);
+        opsiGrid.appendChild(btn);
+      });
+
+      // reset feedback (tanpa warna)
+      feedbackPesan.innerHTML = `💡 Pilih salah satu opsi`;
+      feedbackPesan.style.borderLeftColor = '#f7b731';
+
+      // update progress
+      const progress = ((index) / totalSoal) * 100;
+      progressBar.style.width = `${progress}%`;
+    }
+
+    // ---------- HANDLER KLIK OPSI ----------
+    function opsiClickHandler(e) {
+      if (isAnswered) return; // sudah dijawab, tidak boleh pilih lagi
+
+      const button = e.currentTarget;
+      const selectedIndex = parseInt(button.dataset.index);
+      const currentData = questions[currentIndex];
+      const isCorrect = (selectedIndex === currentData.correct);
+
+      // ambil semua tombol opsi
+      const allButtons = document.querySelectorAll('.opsi-btn');
+      
+      // disable semua tombol
+      allButtons.forEach(btn => btn.disabled = true);
+
+      // beri class benar/salah pada tombol yang dipilih
+      if (isCorrect) {
+        button.classList.add('benar');
+        score += 1;
+        skorAngka.textContent = score;
+        feedbackPesan.innerHTML = `✅ <strong>Benar!</strong> Jawaban tepat.`;
+        feedbackPesan.style.borderLeftColor = '#6bffa0';
+      } else {
+        button.classList.add('salah');
+        // tunjukkan jawaban benar
+        allButtons.forEach((btn, idx) => {
+          if (idx === currentData.correct) {
+            btn.classList.add('benar');
+          }
+        });
+        feedbackPesan.innerHTML = `❌ <strong>Kurang tepat.</strong> Jawaban benar: <strong>${currentData.options[currentData.correct]}</strong>`;
+        feedbackPesan.style.borderLeftColor = '#ff7a8a';
+      }
+
+      // tandai sudah dijawab
+      isAnswered = true;
+      // aktifkan tombol lanjut
+      tombolNext.disabled = false;
+
+      // update progress (sedikit beda: setelah menjawab, progress tetap di posisi)
+      // tapi biar konsisten, kita update progress agar menunjukkan progress berdasarkan index + (sudah dijawab)
+      // kita biarkan renderSoal yang akan update progress pas next
+    }
+
+    // ---------- HANDLER TOMBOL NEXT ----------
+    function nextHandler() {
+      if (tombolNext.disabled) return; // aman
+
+      // cek apakah masih ada soal berikutnya
+      if (currentIndex + 1 < totalSoal) {
+        currentIndex++;
+        renderSoal(currentIndex);
+        // update progress setelah render (renderSoal sudah set progress)
+        // tapi karena renderSoal set progress berdasarkan index, kurang pas untuk posisi 100% di akhir
+        // kita atur di akhir
+      } else {
+        // sudah di soal terakhir -> selesai
+        // tampilkan hasil akhir
+        finishQuiz();
+      }
+    }
+
+    // ---------- FINISH QUIZ ----------
+    function finishQuiz() {
+      // disable semua tombol
+      const allButtons = document.querySelectorAll('.opsi-btn');
+      allButtons.forEach(btn => btn.disabled = true);
+      
+      // tombol next dinonaktifkan
+      tombolNext.disabled = true;
+
+      // update progress ke 100%
+      progressBar.style.width = '100%';
+
+      // feedback pesan hasil akhir
+      let grade = '';
+      if (score === totalSoal) grade = '🏆 Sempurna! Jenius!';
+      else if (score >= totalSoal - 1) grade = '🌟 Sangat Cerdas!';
+      else if (score >= totalSoal - 2) grade = '🧠 Cerdas!';
+      else grade = '📚 Terus belajar!';
+
+      feedbackPesan.innerHTML = `🎉 <strong>Quiz selesai!</strong> Skor akhir: ${score}/${totalSoal} — ${grade}`;
+      feedbackPesan.style.borderLeftColor = '#f7b731';
+
+      // ubah teks tombol next menjadi "Selesai"
+      tombolNext.textContent = '🏁 Selesai';
+      // tombol next tetap disabled, tidak ada aksi
+    }
+
+    // ---------- RESET / START ----------
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0;
+      skorAngka.textContent = '0';
+      isAnswered = false;
+      tombolNext.disabled = true;
+      tombolNext.textContent = '➡️ Lanjut';
+      renderSoal(0);
+      // progress di renderSoal(0) = 0%
+      feedbackPesan.innerHTML = '💡 Pilih salah satu opsi';
+      feedbackPesan.style.borderLeftColor = '#f7b731';
+      // reset semua state tombol
+    }
+
+    // ---------- EVENT LISTENER NEXT ----------
+    tombolNext.addEventListener('click', nextHandler);
+
+    // ---------- INISIALISASI ----------
+    startQuiz();
+
+    // (opsional) jika pengguna menekan tombol reset, reload halaman
+    // tapi kita tidak menyediakan tombol reset, namun kita bisa reload via console
+
+    // untuk memudahkan debugging, expose start
+    window.restartQuiz = startQuiz;
+  })();
+</script>
+</body>
+</html>
